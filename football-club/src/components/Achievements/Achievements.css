@@ -1,0 +1,187 @@
+.achievements {
+  background: var(--color-card-bg);
+  border: 1px solid var(--color-card-border);
+  border-radius: var(--radius-xl);
+  padding: var(--spacing-2xl);
+  backdrop-filter: blur(20px);
+  box-shadow: var(--shadow-card);
+  animation: fadeInUp 0.6s ease forwards;
+  animation-delay: 0.15s;
+  opacity: 0;
+  animation-fill-mode: forwards;
+}
+
+.achievements__title {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  font-size: 1.6rem;
+  margin-bottom: var(--spacing-xl);
+}
+
+.achievements__title-icon {
+  font-size: 1.8rem;
+}
+
+.achievements__trophies {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-2xl);
+}
+
+.achievements__trophy-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-lg);
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: all var(--transition-normal);
+  animation: fadeInUp 0.5s ease forwards;
+  opacity: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.achievements__trophy-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--card-accent);
+  opacity: 0;
+  transition: opacity var(--transition-normal);
+}
+
+.achievements__trophy-card:hover {
+  transform: translateY(-6px) scale(1.02);
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  border-color: var(--card-accent);
+}
+
+.achievements__trophy-card:hover::before {
+  opacity: 1;
+}
+
+.achievements__trophy-icon {
+  font-size: 2.5rem;
+  animation: float 3s ease-in-out infinite;
+}
+
+.achievements__trophy-count {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--color-white);
+  background: linear-gradient(135deg, var(--color-white), var(--card-accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.achievements__trophy-title {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  text-align: center;
+  font-weight: 500;
+}
+
+.achievements__scorers {
+  border-top: 1px solid var(--color-card-border);
+  padding-top: var(--spacing-xl);
+}
+
+.achievements__subtitle {
+  font-size: 1.2rem;
+  margin-bottom: var(--spacing-lg);
+  color: var(--color-accent-light);
+  font-weight: 600;
+}
+
+.achievements__scorers-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.achievements__scorer-row {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-md) var(--spacing-lg);
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: var(--radius-md);
+  position: relative;
+  overflow: hidden;
+  transition: all var(--transition-fast);
+}
+
+.achievements__scorer-row:hover {
+  background: rgba(196, 163, 90, 0.08);
+  transform: translateX(4px);
+}
+
+.achievements__scorer-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--color-accent), var(--color-accent-light));
+  border-radius: 2px;
+  transition: width 1s ease;
+}
+
+.achievements__scorer-rank {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--color-accent);
+  min-width: 32px;
+}
+
+.achievements__scorer-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.achievements__scorer-name {
+  font-weight: 600;
+  color: var(--color-white);
+  font-size: 0.95rem;
+}
+
+.achievements__scorer-years {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+.achievements__scorer-goals {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 50px;
+}
+
+.achievements__scorer-goals-num {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--color-accent);
+}
+
+.achievements__scorer-goals-label {
+  font-size: 0.7rem;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+}
+
+@media (max-width: 768px) {
+  .achievements__trophies {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

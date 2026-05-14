@@ -1,0 +1,103 @@
+.stadium {
+  background: var(--color-card-bg);
+  border: 1px solid var(--color-card-border);
+  border-radius: var(--radius-xl);
+  padding: var(--spacing-2xl);
+  backdrop-filter: blur(20px);
+  box-shadow: var(--shadow-card);
+  animation: fadeInUp 0.6s ease forwards;
+  animation-delay: 0.6s;
+  opacity: 0;
+  animation-fill-mode: forwards;
+}
+
+.stadium__title {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  font-size: 1.6rem;
+  margin-bottom: var(--spacing-xl);
+}
+
+.stadium__title-icon { font-size: 1.8rem; }
+
+.stadium__image-wrapper {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  margin-bottom: var(--spacing-xl);
+}
+
+.stadium__image {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  display: block;
+  transition: transform var(--transition-slow);
+}
+
+.stadium__image-wrapper:hover .stadium__image {
+  transform: scale(1.05);
+}
+
+.stadium__image-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: var(--spacing-lg);
+  background: linear-gradient(transparent, rgba(0,0,0,0.7));
+  color: var(--color-white);
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.stadium__stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-xl);
+}
+
+.stadium__stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-lg);
+  background: rgba(255,255,255,0.03);
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255,255,255,0.04);
+  transition: all var(--transition-fast);
+}
+
+.stadium__stat:hover {
+  background: rgba(196,163,90,0.08);
+  transform: translateY(-3px);
+}
+
+.stadium__stat-icon { font-size: 1.8rem; }
+
+.stadium__stat-value {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--color-white);
+}
+
+.stadium__stat-label {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.stadium__description {
+  color: var(--color-text);
+  font-size: 0.9rem;
+  line-height: 1.7;
+  padding: var(--spacing-lg);
+  background: rgba(255,255,255,0.02);
+  border-radius: var(--radius-md);
+  border-left: 3px solid var(--color-accent);
+}
